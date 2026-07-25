@@ -73,9 +73,8 @@ export function MenuSectionMobile() {
             >
               <div className="w-full h-full aspect-square relative rounded-xl overflow-hidden flex items-center justify-center">
                 <Image
-                  src={`/images/webp/${
-                    DishCategories[category as DishCategory].image
-                  }`}
+                  src={`/images/webp/${DishCategories[category as DishCategory].image
+                    }`}
                   alt={DishCategories[category as DishCategory].label}
                   fill
                   className="object-scale-down drop-shadow-xl"
@@ -108,11 +107,10 @@ export function MenuSectionMobile() {
             {/* Toggle visualizzazione */}
             <div className="flex items-center gap-3 ">
               <button
-                className={`px-3 py-1 rounded-full text-sm font-semibold border transition flex items-center justify-center ${
-                  viewMode === "card"
-                    ? "bg-[#994d51] text-white border-[#994d51] dark:bg-[#b7e8b4] dark:text-[#191011] dark:border-[#b7e8b4]"
-                    : "bg-white text-[#994d51] border-[#994d51] dark:bg-[#254025] dark:text-[#b7e8b4] dark:border-[#b7e8b4]"
-                }`}
+                className={`px-3 py-1 rounded-full text-sm font-semibold border transition flex items-center justify-center ${viewMode === "card"
+                  ? "bg-[#994d51] text-white border-[#994d51] dark:bg-[#b7e8b4] dark:text-[#191011] dark:border-[#b7e8b4]"
+                  : "bg-white text-[#994d51] border-[#994d51] dark:bg-[#254025] dark:text-[#b7e8b4] dark:border-[#b7e8b4]"
+                  }`}
                 onClick={() => setViewMode("card")}
                 type="button"
                 aria-label="Vista a schede"
@@ -160,11 +158,10 @@ export function MenuSectionMobile() {
                 </svg>
               </button>
               <button
-                className={`px-3 py-1 rounded-full text-sm font-semibold border transition flex items-center justify-center ${
-                  viewMode === "compact"
-                    ? "bg-[#994d51] text-white border-[#994d51] dark:bg-[#b7e8b4] dark:text-[#191011] dark:border-[#b7e8b4]"
-                    : "bg-white text-[#994d51] border-[#994d51] dark:bg-[#254025] dark:text-[#b7e8b4] dark:border-[#b7e8b4]"
-                }`}
+                className={`px-3 py-1 rounded-full text-sm font-semibold border transition flex items-center justify-center ${viewMode === "compact"
+                  ? "bg-[#994d51] text-white border-[#994d51] dark:bg-[#b7e8b4] dark:text-[#191011] dark:border-[#b7e8b4]"
+                  : "bg-white text-[#994d51] border-[#994d51] dark:bg-[#254025] dark:text-[#b7e8b4] dark:border-[#b7e8b4]"
+                  }`}
                 onClick={() => setViewMode("compact")}
                 type="button"
                 aria-label="Vista compatta"
@@ -253,11 +250,10 @@ export function MenuSectionMobile() {
                         }).format(dish.price)}
                       </div>
                       <button
-                        className={`px-3 py-1 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
-                          dish.available
-                            ? "bg-[#e8b4b7] text-[#191011] hover:bg-[#f5e3e4] dark:bg-[#994d51] dark:text-white dark:hover:bg-[#7a3a3d]"
-                            : "bg-gray-300 text-gray-500 cursor-not-allowed dark:bg-gray-600 dark:text-gray-400"
-                        }`}
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold transition whitespace-nowrap ${dish.available
+                          ? "bg-[#e8b4b7] text-[#191011] hover:bg-[#f5e3e4] dark:bg-[#994d51] dark:text-white dark:hover:bg-[#7a3a3d]"
+                          : "bg-gray-300 text-gray-500 cursor-not-allowed dark:bg-gray-600 dark:text-gray-400"
+                          }`}
                         onClick={() => {
                           // Check if dish is available before adding to cart
                           if (!dish.available) return;

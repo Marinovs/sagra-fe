@@ -28,7 +28,7 @@ export function NavBar() {
   }, []);
 
   const navLinks = [
-    { href: "/", label: "Menu" },
+    { href: "/menu", label: "Menu" },
     { href: "/cart", label: "Carrello" },
     // { href: "/admin", label: "Admin" },
   ];

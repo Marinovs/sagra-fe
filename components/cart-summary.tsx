@@ -33,9 +33,9 @@ export function CartSummary(props: { items?: any[] }) {
   const total =
     props.items && props.items.length > 0
       ? props.items.reduce(
-          (sum, item) => sum + item.price * (item.quantity ?? 1),
-          0
-        )
+        (sum, item) => sum + item.price * (item.quantity ?? 1),
+        0
+      )
       : context.total;
   const clearCart = () => {
     context.clearCart();
@@ -63,8 +63,10 @@ export function CartSummary(props: { items?: any[] }) {
       const order = {
         items: [...items],
         name,
+        total
       };
 
+      console.log(order)
       // Send order to backend
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BE_URI}/orders`,
