@@ -37,7 +37,7 @@ export default function Home() {
         <section className="flex flex-col items-center justify-center text-center space-y-8 min-h-[60vh]">
           <div className="space-y-4">
             <Image
-              src="/images/webp/banner.webp"
+              src="/images/banner.jpg"
               alt="XXVI Edizione Sagra Antichi Sapori - Pro Loco Gioiese"
               width={800}
               height={800}
@@ -55,7 +55,7 @@ export default function Home() {
             </p>
           </div>
           <div className="mb-24">
-            <DishOfTheDay />
+            {/* <DishOfTheDay /> */}
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
               <Link href="/menu">

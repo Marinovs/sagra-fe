@@ -18,21 +18,22 @@ const nextConfig = {
   },
   // Enable compression
   compress: true,
-  // Optimize bundle splitting
-  webpack: (config: any) => {
-    config.optimization.splitChunks = {
-      ...config.optimization.splitChunks,
-      chunks: "all",
-      cacheGroups: {
-        vendor: {
-          test: /[\\/]node_modules[\\/]/,
-          chunks: "all",
-          name: "vendors",
-          priority: 10,
-          enforce: true,
+  webpack: (config: any, { isServer }: any) => {
+    if (!isServer) {
+      config.optimization.splitChunks = {
+        ...config.optimization.splitChunks,
+        chunks: "all",
+        cacheGroups: {
+          vendor: {
+            test: /[\\/]node_modules[\\/]/,
+            chunks: "all",
+            name: "vendors",
+            priority: 10,
+            enforce: true,
+          },
         },
-      },
-    };
+      };
+    }
     return config;
   },
 };
