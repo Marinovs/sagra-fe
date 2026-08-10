@@ -1,13 +1,9 @@
-"use client";
+'use client'
 
-import { useRouter } from "next/navigation";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
+import axios from 'axios'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,123 +14,141 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "./ui/alert-dialog";
-// Update the import path if the file is in a different location, e.g.:
-import { useToast } from "../hooks/use-toast";
-import { useState } from "react";
-import axios from "axios";
-import { useCart } from "../lib/cart-context";
-import { Button } from "./ui/button";
+} from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import { useToast } from '@/hooks/use-toast'
+import { useCart } from '@/lib/cart-context'
+import { CartItem } from '@/lib/types'
 
-export function CartSummary(props: { items?: any[] }) {
-  // Usa items dalla prop se presente, altrimenti dal context
-  const context = useCart();
-  const items = props.items ?? context.items;
+interface CartSummaryProps {
+  items?: CartItem[]
+}
+
+export function CartSummary(props: CartSummaryProps) {
+  const context = useCart()
+  const items = props.items ?? context.items
   const total =
     props.items && props.items.length > 0
       ? props.items.reduce(
-        (sum, item) => sum + item.price * (item.quantity ?? 1),
-        0
-      )
-      : context.total;
-  const clearCart = () => {
-    context.clearCart();
-    if (typeof window !== "undefined") {
-      localStorage.setItem("cart", "[]");
-    }
-  };
-  const router = useRouter();
-  const { toast } = useToast();
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
+          (sum, item) => sum + item.price * (item.quantity ?? 1),
+          0
+        )
+      : context.total
 
-  if (!items || items.length === 0) {
-    return null;
+  const clearCart = () => {
+    context.clearCart()
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('cart', '[]')
+    }
   }
 
-  const formattedTotal = new Intl.NumberFormat("it-IT", {
-    style: "currency",
-    currency: "EUR",
-  }).format(total);
+  const router = useRouter()
+  const { toast } = useToast()
+  const [name, setName] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  if (!items || items.length === 0) {
+    return null
+  }
+
+  const formattedTotal = new Intl.NumberFormat('it-IT', {
+    style: 'currency',
+    currency: 'EUR',
+  }).format(total)
 
   const handleConfirmOrder = async () => {
+    if (!name.trim() || isSubmitting) return
+
+    setIsSubmitting(true)
     try {
-      // Create order object
       const order = {
         items: [...items],
-        name,
-        total
-      };
-
-      console.log(order)
-      // Send order to backend
-      const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_BE_URI}/orders`,
-        order
-      );
-
-      if (response.status !== 201) {
-        throw new Error("Failed to confirm order");
+        name: name.trim(),
+        total,
       }
 
-      const data = await response.data;
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BE_URI}/orders`,
+        order,
+        { timeout: 12000 }
+      )
 
-      // Clear the cart
-      clearCart();
+      if (response.status !== 201 && response.status !== 200) {
+        throw new Error('Failed to confirm order')
+      }
 
-      // Show success toast
+      const data = response.data
+
+      clearCart()
+
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(
+          'lastOrder',
+          JSON.stringify({ id: data.id, date: new Date().toISOString() })
+        )
+      }
+
       toast({
-        title: "Ordine confermato!",
+        title: 'Ordine confermato!',
         description: `Il tuo ordine #${data.id} è stato ricevuto.`,
-      });
+      })
 
-      // Redirect to receipt page
-      router.push(`/receipt/${data.id}`);
+      router.push(`/receipt/${data.id}`)
     } catch (error) {
-      console.error("Error confirming order:", error);
+      console.error('Error confirming order:', error)
       toast({
-        title: "Errore",
-        description: "Non è stato possibile confermare l'ordine. Riprova.",
-        variant: "destructive",
-      });
+        title: 'Errore',
+        description:
+          "Non è stato possibile confermare l'ordine a causa di un rallentamento della rete. Riprova.",
+        variant: 'destructive',
+      })
+    } finally {
+      setIsSubmitting(false)
     }
-  };
+  }
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>Riepilogo Ordine</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4 pb-8">
-        <div className="space-y-2">
+      <CardContent className='space-y-4 pb-8'>
+        <div className='space-y-2'>
           {items.map((item) => (
-            <div key={item.id} className="flex justify-between text-sm">
+            <div key={item.id} className='flex justify-between text-sm'>
               <span>
                 {item.name} x{item.quantity}
               </span>
               <span>
-                {new Intl.NumberFormat("it-IT", {
-                  style: "currency",
-                  currency: "EUR",
+                {new Intl.NumberFormat('it-IT', {
+                  style: 'currency',
+                  currency: 'EUR',
                 }).format(item.price * item.quantity)}
               </span>
             </div>
           ))}
         </div>
-        <div className="border-t pt-4">
-          <div className="flex justify-between font-medium">
+        <div className='border-t pt-4'>
+          <div className='flex justify-between font-medium'>
             <span>Totale</span>
             <span>{formattedTotal}</span>
           </div>
-          <p className="text-sm text-muted-foreground mt-2">
+          <p className='text-sm text-muted-foreground mt-2'>
             Il pagamento avverrà alla cassa al momento del ritiro
           </p>
         </div>
       </CardContent>
-      <CardFooter className="flex flex-col space-y-2">
+      <CardFooter className='flex flex-col space-y-2'>
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button className="w-full">Conferma Ordine</Button>
+            <Button className='w-full'>Conferma Ordine</Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
@@ -143,29 +157,33 @@ export function CartSummary(props: { items?: any[] }) {
                 {"Inserisci il tuo nome per completare l'ordine."}
               </AlertDialogDescription>
             </AlertDialogHeader>
-            <div className="space-y-4 px-4">
+            <div className='space-y-4 px-4'>
               <input
-                type="text"
-                placeholder="Nome"
+                type='text'
+                placeholder='Nome'
                 value={name}
                 required
                 onChange={(e) => setName(e.target.value)}
-                className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                className='w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary'
               />
             </div>
             <AlertDialogFooter>
-              <AlertDialogCancel>Annulla</AlertDialogCancel>
-              <AlertDialogAction disabled={!name} onClick={handleConfirmOrder}>
-                Conferma
+              <AlertDialogCancel disabled={isSubmitting}>Annulla</AlertDialogCancel>
+              <AlertDialogAction
+                disabled={!name.trim() || isSubmitting}
+                onClick={handleConfirmOrder}
+              >
+                {isSubmitting ? 'Invio in corso...' : 'Conferma'}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
 
-        <Button variant="outline" className="w-full" onClick={clearCart}>
+        <Button variant='outline' className='w-full' onClick={clearCart}>
           Svuota Carrello
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }
+
