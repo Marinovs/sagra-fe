@@ -10,16 +10,16 @@ import {
 export const metadata: Metadata = {
   title: "Menu Completo - Sagra Antichi Sapori | Pro Loco Gioiese",
   description:
-    "Scopri tutti i piatti tradizionali della 26ª Edizione della Sagra Antichi Sapori. Ordina online: porchetta, pizza fritta, primi piatti e dolci tipici.",
+    "Scopri tutti i piatti tradizionali della 27ª Edizione della Sagra Antichi Sapori. Ordina online: porchetta, pizza fritta, primi piatti e dolci tipici.",
   ...commonMetadata,
   openGraph: generateOpenGraphMetadata(
     "Menu Completo - Sagra Antichi Sapori",
-    "Scopri tutti i piatti tradizionali della 26ª Edizione della Sagra Antichi Sapori. Ordina online: porchetta, pizza fritta, primi piatti e dolci tipici.",
+    "Scopri tutti i piatti tradizionali della 27ª Edizione della Sagra Antichi Sapori. Ordina online: porchetta, pizza fritta, primi piatti e dolci tipici.",
     "/menu"
   ),
   twitter: generateTwitterMetadata(
     "Menu Completo - Sagra Antichi Sapori",
-    "Scopri tutti i piatti tradizionali della 26ª Edizione della Sagra Antichi Sapori. Ordina online!"
+    "Scopri tutti i piatti tradizionali della 27ª Edizione della Sagra Antichi Sapori. Ordina online!"
   ),
 };
 
@@ -33,7 +33,7 @@ export default function MenuPage() {
             Il Nostro Menu
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Scopri i nostri piatti tradizionali della 26ª Edizione della Sagra
+            Scopri i nostri piatti tradizionali della 27ª Edizione della Sagra
             Antichi Sapori. Ordina direttamente online e ritira lo scontrino in
             cassa.
           </p>

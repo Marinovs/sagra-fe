@@ -115,7 +115,7 @@ export const DishCard = memo(function DishCard({ dish }: DishCardProps) {
           {dish.name}
         </p>
 
-        {(dish.availableDates?.length || dish.availableOn) && (
+        {/* {(dish.availableDates?.length || dish.availableOn) && (
           <div className='flex items-center gap-2 w-full mb-3 bg-primary/5 rounded-lg px-3 py-2'>
             <Calendar className='h-6 w-6 text-primary' />
             <div className='flex flex-wrap gap-2'>
@@ -124,8 +124,8 @@ export const DishCard = memo(function DishCard({ dish }: DishCardProps) {
                   dish.availableDates && dish.availableDates.length > 0
                     ? [...dish.availableDates].sort()
                     : dish.availableOn
-                    ? [dish.availableOn]
-                    : []
+                      ? [dish.availableOn]
+                      : []
                 if (!dates.length) return null
 
                 const today = new Date()
@@ -175,7 +175,7 @@ export const DishCard = memo(function DishCard({ dish }: DishCardProps) {
               })()}
             </div>
           </div>
-        )}
+        )} */}
 
         {!dish.available ? (
           <Button
@@ -212,11 +212,11 @@ export const DishCard = memo(function DishCard({ dish }: DishCardProps) {
             onClick={handleAddToCart}
             className='w-full mt-2 font-bold rounded-xl py-2 text-base shadow transition bg-[#e8b4b7] text-[#191011] hover:bg-[#f5e3e4] dark:bg-[#994d51] dark:text-white dark:hover:bg-[#7a3a3d]'
             variant='ghost'
+            disabled={dish.availableDates && dish.availableDates.length > 0}
           >
             {dish.availableDates && dish.availableDates.length > 0
-              ? `Disponibile ${closestAvailable?.relative ? '' : 'il '}${
-                  closestAvailable?.label ?? '-'
-                }`
+              ? `Disponibile ${closestAvailable?.relative ? '' : 'il '}${closestAvailable?.label ?? '-'
+              }`
               : 'Aggiungi al Carrello'}
           </Button>
         )}

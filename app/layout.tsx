@@ -13,16 +13,16 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Menu - Sagra Antichi Sapori | Pro Loco Gioiese",
   description:
-    "Scopri il menu completo della XXVI Edizione della Sagra Antichi Sapori. Piatti tradizionali, sapori autentici e la possibilità di ordinare online!.",
+    "Scopri il menu completo della XXVII Edizione della Sagra Antichi Sapori. Piatti tradizionali, sapori autentici e la possibilità di ordinare online!.",
   ...commonMetadata,
   openGraph: generateOpenGraphMetadata(
     "Menu - Sagra Antichi Sapori",
-    "Scopri il menu completo della XXVI Edizione della Sagra Antichi Sapori con piatti tradizionali e la possibilità di ordinare online.",
+    "Scopri il menu completo della XXVII Edizione della Sagra Antichi Sapori con piatti tradizionali e la possibilità di ordinare online.",
     "/menu"
   ),
   twitter: generateTwitterMetadata(
     "Menu - Sagra Antichi Sapori",
-    "Scopri il menu completo della XXVI Edizione della Sagra Antichi Sapori con piatti tradizionali."
+    "Scopri il menu completo della XXVII Edizione della Sagra Antichi Sapori con piatti tradizionali."
   ),
 };
 

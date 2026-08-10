@@ -38,7 +38,7 @@ export default function Home() {
           <div className="space-y-4">
             <Image
               src="/images/banner.jpg"
-              alt="XXVI Edizione Sagra Antichi Sapori - Pro Loco Gioiese"
+              alt="XXVII Edizione Sagra Antichi Sapori - Pro Loco Gioiese"
               width={800}
               height={800}
               className="mx-auto max-w-full h-auto"

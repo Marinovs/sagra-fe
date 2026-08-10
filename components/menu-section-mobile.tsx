@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react'
 
 import { useCart } from '@/lib/cart-context'
 import { Dish, DishCategories, DishCategory } from '@/lib/types'
+import { sortDishesByAvailabilityAndDate } from '@/lib/utils'
 
 const DishCard = dynamic(
   () => import('./dish-card').then((mod) => ({ default: mod.DishCard })),
@@ -136,8 +137,9 @@ export function MenuSectionMobile() {
         try {
           const parsed = JSON.parse(cached)
           if (Array.isArray(parsed) && parsed.length > 0) {
-            setDishes(parsed)
-            setFilteredDishes(parsed)
+            const sorted = sortDishesByAvailabilityAndDate(parsed)
+            setDishes(sorted)
+            setFilteredDishes(sorted)
             setLoading(false)
           }
         } catch (e) {
@@ -153,15 +155,16 @@ export function MenuSectionMobile() {
           { timeout: 8000 }
         )
         if (response.data && Array.isArray(response.data)) {
-          setDishes(response.data)
+          const sorted = sortDishesByAvailabilityAndDate(response.data)
+          setDishes(sorted)
           if (typeof window !== 'undefined') {
-            localStorage.setItem(DISHES_CACHE_KEY, JSON.stringify(response.data))
+            localStorage.setItem(DISHES_CACHE_KEY, JSON.stringify(sorted))
           }
           if (activeCategory === 'all') {
-            setFilteredDishes(response.data)
+            setFilteredDishes(sorted)
           } else {
             setFilteredDishes(
-              response.data.filter((dish: Dish) => dish.category === activeCategory)
+              sorted.filter((dish: Dish) => dish.category === activeCategory)
             )
           }
         }
@@ -181,10 +184,10 @@ export function MenuSectionMobile() {
   const handleCategoryClick = (category: string) => {
     setActiveCategory(category)
     if (category === 'all') {
-      setFilteredDishes(dishes)
+      setFilteredDishes(sortDishesByAvailabilityAndDate(dishes))
     } else {
       const filtered = dishes.filter((dish) => dish.category === category)
-      setFilteredDishes(filtered)
+      setFilteredDishes(sortDishesByAvailabilityAndDate(filtered))
     }
     setShowCategories(false)
   }
@@ -192,7 +195,7 @@ export function MenuSectionMobile() {
   const handleBackToCategories = () => {
     setShowCategories(true)
     setActiveCategory('all')
-    setFilteredDishes(dishes)
+    setFilteredDishes(sortDishesByAvailabilityAndDate(dishes))
   }
 
   const getItemQuantity = (dishId: string) => {
