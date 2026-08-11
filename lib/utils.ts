@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export const SAGRA_TARGET_DATE = new Date('2026-08-11T17:15:00+02:00')
+export const SAGRA_TARGET_DATE = new Date('2026-08-11T20:15:00+02:00')
 
 export function getEarliestAvailableDate(dish: Dish): string {
   if (dish.availableDates && dish.availableDates.length > 0) {
