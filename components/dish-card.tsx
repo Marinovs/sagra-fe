@@ -82,6 +82,10 @@ export const DishCard = memo(function DishCard({ dish }: DishCardProps) {
     }
   })()
 
+  if (dish.name.toLowerCase() === "tagliatelle ai funghi porcini") {
+    console.log(dish.available);
+  }
+
   return (
     <div
       className='flex flex-col bg-white rounded-2xl shadow-md max-w-xs mx-auto overflow-hidden transition-all duration-200 hover:shadow-xl border border-[#f3e6e7] dark:bg-[#254025] dark:border-[#355a35]'
@@ -212,11 +216,20 @@ export const DishCard = memo(function DishCard({ dish }: DishCardProps) {
             onClick={handleAddToCart}
             className='w-full mt-2 font-bold rounded-xl py-2 text-base shadow transition bg-[#e8b4b7] text-[#191011] hover:bg-[#f5e3e4] dark:bg-[#994d51] dark:text-white dark:hover:bg-[#7a3a3d]'
             variant='ghost'
-            disabled={dish.availableDates && dish.availableDates.length > 0}
+            disabled={(() => {
+              if (!dish.availableDates || dish.availableDates.length === 0) return false
+              const todayStr = new Date().toISOString().split('T')[0]
+              return !dish.availableDates.includes(todayStr)
+            })()}
           >
-            {dish.availableDates && dish.availableDates.length > 0
-              ? `Disponibile ${closestAvailable?.relative ? '' : 'il '}${closestAvailable?.label ?? '-'
-              }`
+            {dish.availableDates &&
+            dish.availableDates.length > 0 &&
+            !dish.availableDates.includes(
+              new Date().toISOString().split('T')[0]
+            )
+              ? `Disponibile ${closestAvailable?.relative ? '' : 'il '}${
+                  closestAvailable?.label ?? '-'
+                }`
               : 'Aggiungi al Carrello'}
           </Button>
         )}
